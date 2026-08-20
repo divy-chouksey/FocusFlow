@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+
+<html class="" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FocusFlow - Focus Session</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Eb+Garamond:wght@400;500;700&amp;family=Manrope:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"surface-dim": "#dcd6cc", "surface-container-high": "#ece6dc", "inverse-primary": "#f0a878", "surface-container-highest": "#e6e0d6", background: "#faf5ee", "on-primary-fixed": "#401a08", "inverse-on-surface": "#faf5ee", "secondary-fixed-dim": "#cec6be", secondary: "#78706a", "inverse-surface": "#3a302a", "surface-container": "#f2ece4", "tertiary-fixed-dim": "#e8a0a0", "tertiary-container": "#d47070", "error-container": "#fce4e0", "on-error-container": "#7a1a10", surface: "#faf5ee", "on-background": "#3a302a", "primary-container": "#e08850", "on-surface-variant": "#605850", "on-tertiary-container": "#3a2020", "surface-container-lowest": "#ffffff", "on-tertiary": "#ffffff", outline: "#9a9088", "surface-tint": "#c2652a", "tertiary-fixed": "#fce0e0", "primary-fixed-dim": "#f0a878", "surface-variant": "#ece6dc", "secondary-container": "#eae2da", "on-secondary-container": "#605850", "on-tertiary-fixed": "#2e1515", "on-secondary-fixed-variant": "#504840", "on-primary-fixed-variant": "#8a4518", "surface-container-low": "#f6f0e8", "primary-fixed": "#fbe8d8", "on-error": "#ffffff", "on-primary": "#ffffff", "secondary-fixed": "#eae2da", "on-tertiary-fixed-variant": "#6e3030", primary: "#c2652a", "on-surface": "#3a302a", "outline-variant": "#d8d0c8", "on-secondary-fixed": "#2a2420", error: "#c0392b", "on-secondary": "#ffffff", "on-primary-container": "#fbe8d8", "surface-bright": "#faf5ee", tertiary: "#8c3c3c"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {"container-padding": "32px", gutter: "24px", "stack-sm": "12px", "stack-lg": "48px", "stack-md": "24px", unit: "8px"}, fontFamily: {"display-lg": ["Geist"], "headline-lg-mobile": ["Geist"], "headline-lg": ["Geist"], "stats-md": ["JetBrains Mono"], "body-md": ["Inter"], "label-caps": ["JetBrains Mono"], headline: ["Eb Garamond"], display: ["Eb Garamond"], body: ["Manrope"], label: ["Manrope"]}, fontSize: {"display-lg": ["48px", {lineHeight: "56px", letterSpacing: "-0.04em", fontWeight: "700"}], "headline-lg-mobile": ["24px", {lineHeight: "32px", fontWeight: "600"}], "headline-lg": ["32px", {lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "600"}], "stats-md": ["14px", {lineHeight: "20px", letterSpacing: "0.05em", fontWeight: "500"}], "body-md": ["16px", {lineHeight: "24px", fontWeight: "400"}], "label-caps": ["12px", {lineHeight: "16px", letterSpacing: "0.1em", fontWeight: "700"}]}}}};</script>
+<style>
+        .timer-glow {
+            box-shadow: 0 0 40px rgba(0, 245, 255, 0.15);
+        }
+        .boss-bar-glow {
+            box-shadow: 0 0 20px rgba(255, 177, 195, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md h-screen overflow-hidden flex selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar (Mobile Only) -->
+<nav class="md:hidden flex justify-between items-center px-container-padding h-20 w-full z-50 bg-surface-dim/80 backdrop-blur-xl w-full top-0 sticky border-b border-white/10 shadow-[0_0_20px_rgba(0,245,255,0.05)] absolute top-0 left-0">
+<div class="font-display-lg text-headline-lg-mobile font-bold text-primary-fixed-dim">FocusFlow</div>
+<div class="flex gap-stack-md">
+<button class="text-primary-fixed-dim hover:text-primary-fixed hover:bg-surface-container-highest/50 transition-all duration-300 rounded-full p-2 active:scale-95 transition-transform"><span class="material-symbols-outlined">settings</span></button>
+<button class="text-primary-fixed-dim hover:text-primary-fixed hover:bg-surface-container-highest/50 transition-all duration-300 rounded-full p-2 active:scale-95 transition-transform"><span class="material-symbols-outlined">account_circle</span></button>
+</div>
+</nav>
+<!-- SideNavBar (Desktop Only) -->
+<nav class="hidden md:flex flex-col p-stack-md space-y-stack-lg h-full bg-surface-container-lowest/90 backdrop-blur-2xl h-screen w-72 left-0 top-0 fixed border-r border-white/5 shadow-2xl z-40">
+<div class="mb-stack-lg">
+<h1 class="font-display-lg text-headline-lg font-bold text-primary-fixed-dim tracking-tight">FocusFlow</h1>
+<p class="text-on-surface-variant font-stats-md text-stats-md mt-2">Level 42 Architect</p>
+</div>
+<div class="flex-1 space-y-unit">
+<a class="flex items-center gap-stack-md text-on-surface-variant px-stack-md py-stack-sm hover:bg-white/5 hover:text-primary transition-colors rounded-xl active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-stack-md bg-primary-container/10 text-primary-fixed-dim rounded-xl px-stack-md py-stack-sm shadow-[0_0_15px_rgba(0,245,255,0.1)] active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">timer</span>
+<span class="font-bold">Focus</span>
+</a>
+<a class="flex items-center gap-stack-md text-on-surface-variant px-stack-md py-stack-sm hover:bg-white/5 hover:text-primary transition-colors rounded-xl active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">insights</span>
+<span>Summary</span>
+</a>
+</div>
+<button class="mt-auto w-full bg-primary-fixed-dim text-on-primary-fixed font-bold py-3 rounded-lg hover:shadow-[0_0_20px_rgba(0,245,255,0.3)] transition-all active:scale-95">
+            Start Focus Session
+        </button>
+</nav>
+<!-- Main Canvas -->
+<main class="flex-1 h-full md:ml-72 flex flex-col items-center justify-center p-container-padding relative">
+<!-- Ambient Background Glow -->
+<div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary-container/5 via-background to-background pointer-events-none z-0"></div>
+<div class="w-full max-w-4xl flex flex-col items-center z-10 space-y-stack-lg mt-16 md:mt-0">
+<!-- Task Header & Boss Health -->
+<div class="w-full text-center space-y-stack-md">
+<h2 class="font-display-lg text-headline-lg-mobile md:text-headline-lg text-primary tracking-tight">Quantum Mechanics Problem Set</h2>
+<div class="w-full max-w-2xl mx-auto space-y-2">
+<div class="flex justify-between items-end px-1">
+<span class="font-label-caps text-label-caps text-tertiary-fixed-dim uppercase">Boss Health</span>
+<span class="material-symbols-outlined text-tertiary-fixed-dim text-2xl">sentiment_very_dissatisfied</span>
+</div>
+<!-- Boss Health Bar -->
+<div class="h-2 bg-surface-container-high rounded-full overflow-hidden w-full relative">
+<div class="absolute top-0 left-0 h-full w-[85%] bg-gradient-to-r from-tertiary-container to-tertiary-fixed-dim boss-bar-glow rounded-full transition-all duration-1000 ease-linear"></div>
+<!-- Segments overlay -->
+<div class="absolute inset-0 flex justify-between px-1">
+<div class="w-[2px] h-full bg-background"></div><div class="w-[2px] h-full bg-background"></div><div class="w-[2px] h-full bg-background"></div><div class="w-[2px] h-full bg-background"></div><div class="w-[2px] h-full bg-background"></div><div class="w-[2px] h-full bg-background"></div><div class="w-[2px] h-full bg-background"></div><div class="w-[2px] h-full bg-background"></div><div class="w-[2px] h-full bg-background"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Central Timer -->
+<div class="relative flex items-center justify-center">
+<!-- Outer Ring (Empty) -->
+<svg class="w-64 h-64 md:w-80 md:h-80 transform -rotate-90" viewbox="0 0 100 100">
+<circle class="text-surface-container" cx="50" cy="50" fill="none" r="45" stroke="currentColor" stroke-width="6"></circle>
+<!-- Inner Ring (Active) -->
+<circle class="text-primary-fixed-dim timer-glow transition-all duration-1000 ease-linear" cx="50" cy="50" fill="none" r="45" stroke="currentColor" stroke-dasharray="283" stroke-dashoffset="42" stroke-linecap="round" stroke-width="6"></circle>
+</svg>
+<!-- Time Display -->
+<div class="absolute flex flex-col items-center justify-center text-center">
+<div class="font-display-lg text-display-lg text-primary tracking-tighter">42:15</div>
+<div class="font-stats-md text-stats-md text-primary-fixed-dim mt-2">REMAINING</div>
+</div>
+</div>
+<!-- Controls -->
+<div class="flex gap-gutter items-center">
+<button class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-2xl">restart_alt</span>
+</button>
+<button class="w-20 h-20 rounded-full bg-primary-fixed-dim flex items-center justify-center text-on-primary-fixed hover:bg-primary-fixed hover:shadow-[0_0_30px_rgba(0,245,255,0.4)] transition-all transform active:scale-95 shadow-[0_0_20px_rgba(0,245,255,0.2)]">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">pause</span>
+</button>
+<button class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-2xl">stop</span>
+</button>
+</div>
+<!-- Distraction Log -->
+<div class="mt-stack-lg">
+<button class="group relative px-6 py-3 rounded-xl bg-surface-container-high border border-outline-variant/30 hover:border-outline/50 flex items-center gap-3 transition-all active:scale-95">
+<span class="material-symbols-outlined text-outline group-hover:text-on-surface transition-colors">edit_note</span>
+<span class="font-stats-md text-stats-md text-on-surface-variant group-hover:text-on-surface transition-colors">Log Distraction</span>
+<span class="absolute -top-2 -right-2 bg-error-container text-on-error-container font-label-caps text-[10px] w-6 h-6 rounded-full flex items-center justify-center border-2 border-background">3</span>
+</button>
+</div>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+
+<html class="" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FocusFlow Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Eb+Garamond:wght@400;500;700&amp;family=Manrope:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@600;700&amp;family=Inter:wght@400&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"surface-dim": "#dcd6cc", "surface-container-high": "#ece6dc", "inverse-primary": "#f0a878", "surface-container-highest": "#e6e0d6", background: "#faf5ee", "on-primary-fixed": "#401a08", "inverse-on-surface": "#faf5ee", "secondary-fixed-dim": "#cec6be", secondary: "#78706a", "inverse-surface": "#3a302a", "surface-container": "#f2ece4", "tertiary-fixed-dim": "#e8a0a0", "tertiary-container": "#d47070", "error-container": "#fce4e0", "on-error-container": "#7a1a10", surface: "#faf5ee", "on-background": "#3a302a", "primary-container": "#e08850", "on-surface-variant": "#605850", "on-tertiary-container": "#3a2020", "surface-container-lowest": "#ffffff", "on-tertiary": "#ffffff", outline: "#9a9088", "surface-tint": "#c2652a", "tertiary-fixed": "#fce0e0", "primary-fixed-dim": "#f0a878", "surface-variant": "#ece6dc", "secondary-container": "#eae2da", "on-secondary-container": "#605850", "on-tertiary-fixed": "#2e1515", "on-secondary-fixed-variant": "#504840", "on-primary-fixed-variant": "#8a4518", "surface-container-low": "#f6f0e8", "primary-fixed": "#fbe8d8", "on-error": "#ffffff", "on-primary": "#ffffff", "secondary-fixed": "#eae2da", "on-tertiary-fixed-variant": "#6e3030", primary: "#c2652a", "on-surface": "#3a302a", "outline-variant": "#d8d0c8", "on-secondary-fixed": "#2a2420", error: "#c0392b", "on-secondary": "#ffffff", "on-primary-container": "#fbe8d8", "surface-bright": "#faf5ee", tertiary: "#8c3c3c"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {"container-padding": "32px", gutter: "24px", "stack-sm": "12px", "stack-lg": "48px", "stack-md": "24px", unit: "8px"}, fontFamily: {"display-lg": ["Geist"], "headline-lg-mobile": ["Geist"], "headline-lg": ["Geist"], "stats-md": ["JetBrains Mono"], "body-md": ["Inter"], "label-caps": ["JetBrains Mono"], headline: ["Eb Garamond"], display: ["Eb Garamond"], body: ["Manrope"], label: ["Manrope"]}, fontSize: {"display-lg": ["48px", {lineHeight: "56px", letterSpacing: "-0.04em", fontWeight: "700"}], "headline-lg-mobile": ["24px", {lineHeight: "32px", fontWeight: "600"}], "headline-lg": ["32px", {lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "600"}], "stats-md": ["14px", {lineHeight: "20px", letterSpacing: "0.05em", fontWeight: "500"}], "body-md": ["16px", {lineHeight: "24px", fontWeight: "400"}], "label-caps": ["12px", {lineHeight: "16px", letterSpacing: "0.1em", fontWeight: "700"}]}}}};</script>
+<style>
+        body { background-color: #111316; color: #e2e2e6; }
+        .xp-segment { flex: 1; height: 100%; border-radius: 2px; background-color: rgba(0, 245, 255, 0.1); }
+        .xp-segment.filled { background: linear-gradient(90deg, #00dce5, #63f7ff); box-shadow: 0 0 10px rgba(0, 245, 255, 0.3); }
+        .glow-card { box-shadow: 0 0 20px rgba(0, 245, 255, 0.05); }
+        .glow-active { box-shadow: 0 0 20px rgba(0, 245, 255, 0.15); }
+        .glass-panel { background: rgba(26, 29, 35, 0.6); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0; }
+        .material-symbols-outlined.filled { font-variation-settings: 'FILL' 1; }
+    </style>
+</head>
+<body class="font-body-md antialiased overflow-hidden flex h-screen w-screen">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col p-stack-md space-y-stack-lg h-screen w-72 left-0 top-0 fixed bg-surface-container-lowest/90 backdrop-blur-2xl border-r border-white/5 shadow-2xl z-50">
+<!-- Header -->
+<div class="flex items-center gap-stack-md">
+<img alt="User Avatar" class="w-12 h-12 rounded-full object-cover border border-white/10" data-alt="A small, stylized profile avatar of a level 42 architect in a dark, cyberpunk-inspired setting. Deep blues and glowing teal accents. Geometric aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCplMSEb3tQoyDt996ORZmxtCSG1riWk_2wCFkXwUroV9qr71jtIGOQvjo7ozXJsmBGuNnoVvArNp6mYRyBSLy74kQpW8kTYZqFbnZ4_zfr0oYQqpXVbNh7nPsBbZyUp0eMcmUQM0JXlJxewjK1q3ZUfHPs4xJZMDDcGYN6rwQW4mPD1KoTYeNYkaEVXr6wPY-NvnygbMVbK1FK4Kz94RVybvQYn9MnkzKgkGmHL05KWE7dzOmy_CnrkQ"/>
+<div>
+<h1 class="font-display-lg text-headline-lg font-bold text-primary-fixed-dim">FocusFlow</h1>
+<p class="font-stats-md text-stats-md text-on-surface-variant">Level 42 Architect</p>
+</div>
+</div>
+<!-- Navigation -->
+<ul class="flex flex-col gap-unit flex-grow">
+<!-- Active: Dashboard -->
+<li>
+<a class="flex items-center gap-stack-md bg-primary-container/10 text-primary-fixed-dim rounded-xl px-stack-md py-stack-sm shadow-[0_0_15px_rgba(0,245,255,0.1)] active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-stack-md text-on-surface-variant px-stack-md py-stack-sm hover:bg-white/5 hover:text-primary transition-colors active:translate-x-1 transition-transform rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="timer">timer</span>
+<span class="font-body-md text-body-md">Focus</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-stack-md text-on-surface-variant px-stack-md py-stack-sm hover:bg-white/5 hover:text-primary transition-colors active:translate-x-1 transition-transform rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="insights">insights</span>
+<span class="font-body-md text-body-md">Summary</span>
+</a>
+</li>
+</ul>
+<!-- Bottom CTA -->
+<div class="mt-auto">
+<button class="w-full bg-primary-fixed-dim text-[#000000] font-display-lg text-headline-lg-mobile py-stack-sm rounded-lg hover:bg-primary-fixed glow-active transition-all duration-300 font-bold active:scale-95">
+                Start Focus Session
+            </button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-0 md:ml-72 p-container-padding h-screen overflow-y-auto overflow-x-hidden bg-background">
+<!-- Mobile Header (Hidden on Desktop) -->
+<div class="md:hidden flex justify-between items-center mb-gutter">
+<div>
+<h1 class="font-display-lg text-headline-lg-mobile font-bold text-primary-fixed-dim">FocusFlow</h1>
+<p class="font-stats-md text-stats-md text-on-surface-variant">Level 42 Architect</p>
+</div>
+<img alt="User Avatar" class="w-10 h-10 rounded-full object-cover border border-white/10" data-alt="A small, stylized profile avatar of a level 42 architect in a dark, cyberpunk-inspired setting. Deep blues and glowing teal accents. Geometric aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAB3ymxZ888RRgg8sMeF20HqutOzucsQPfJzyxtc2YInUAVZws-mLjmKKqWt0oMEbeEnjPRSZ-J_d6DU9aR3j4Pqx0bRTj9Dur8dD5Qkun8isiiVptAoHH74OZkH82pQe-UkgtOTim0Ra16CZdzliC9qsT8LwmIj91kcumQRjAnN8Dspeo5ytFHF_NM7gJaWmBWyICZYTb8jHyFqqTBQZGJyiWeQSl1PxUC1Fg47gdQOEbEqOURc6r6w"/>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter max-w-7xl mx-auto pb-stack-lg">
+<!-- Left Column: Tasks (Spans 8 cols) -->
+<div class="md:col-span-8 flex flex-col gap-gutter">
+<!-- Quick Stats / Streak -->
+<div class="glass-panel rounded-xl p-stack-md flex items-center justify-between glow-active relative overflow-hidden">
+<div class="absolute -right-10 -top-10 w-40 h-40 bg-primary-container/10 rounded-full blur-3xl"></div>
+<div class="flex items-center gap-stack-md z-10">
+<div class="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center border border-primary-fixed-dim/30 shadow-[0_0_20px_rgba(0,245,255,0.2)]">
+<span class="material-symbols-outlined filled text-primary-fixed-dim text-4xl" data-icon="local_fire_department">local_fire_department</span>
+</div>
+<div>
+<h2 class="font-display-lg text-headline-lg-mobile text-on-surface m-0">12 Day Streak</h2>
+<p class="font-stats-md text-stats-md text-primary-fixed-dim uppercase tracking-widest mt-1">Consistency Maintained</p>
+</div>
+</div>
+<div class="hidden sm:block z-10">
+<!-- Mini Sparkline placeholder -->
+<div class="flex items-end gap-1 h-12 w-24">
+<div class="w-2 bg-primary-fixed-dim/30 h-1/3 rounded-t"></div>
+<div class="w-2 bg-primary-fixed-dim/50 h-1/2 rounded-t"></div>
+<div class="w-2 bg-primary-fixed-dim/70 h-2/3 rounded-t"></div>
+<div class="w-2 bg-primary-fixed-dim/90 h-full rounded-t"></div>
+<div class="w-2 bg-primary-fixed h-[110%] rounded-t shadow-[0_0_10px_rgba(0,245,255,0.5)]"></div>
+</div>
+</div>
+</div>
+<!-- Today's Tasks -->
+<div class="glass-panel rounded-xl flex flex-col flex-grow">
+<div class="p-stack-md border-b border-white/5 flex justify-between items-center">
+<h3 class="font-headline-lg text-headline-lg-mobile text-on-surface">Today's Tasks</h3>
+<span class="font-stats-md text-stats-md text-on-surface-variant bg-surface-container-high px-3 py-1 rounded-full">3 Remaining</span>
+</div>
+<div class="p-stack-md flex flex-col gap-unit flex-grow">
+<!-- Task Item -->
+<label class="flex items-center gap-stack-sm p-4 bg-surface-container rounded-lg border border-transparent hover:border-white/10 transition-colors cursor-pointer group">
+<input class="form-checkbox h-5 w-5 text-primary-fixed-dim rounded border-surface-variant bg-surface-dim focus:ring-primary-fixed-dim focus:ring-offset-surface" type="checkbox"/>
+<div class="flex-grow flex justify-between items-center">
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">Complete Systems Architecture Review</span>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-sm" data-icon="schedule">schedule</span>
+<span class="font-stats-md text-stats-md text-on-surface-variant">45m</span>
+</div>
+</div>
+</label>
+<!-- Task Item -->
+<label class="flex items-center gap-stack-sm p-4 bg-surface-container rounded-lg border border-transparent hover:border-white/10 transition-colors cursor-pointer group">
+<input class="form-checkbox h-5 w-5 text-primary-fixed-dim rounded border-surface-variant bg-surface-dim focus:ring-primary-fixed-dim focus:ring-offset-surface" type="checkbox"/>
+<div class="flex-grow flex justify-between items-center">
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">Draft Q3 Objectives</span>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-sm" data-icon="schedule">schedule</span>
+<span class="font-stats-md text-stats-md text-on-surface-variant">30m</span>
+</div>
+</div>
+</label>
+<!-- Task Item (Completed) -->
+<label class="flex items-center gap-stack-sm p-4 bg-surface-container-lowest/50 rounded-lg border border-transparent opacity-60">
+<input checked="" class="form-checkbox h-5 w-5 text-primary-fixed-dim rounded border-surface-variant bg-surface-dim opacity-50" disabled="" type="checkbox"/>
+<div class="flex-grow flex justify-between items-center">
+<span class="font-body-md text-body-md text-on-surface-variant line-through">Daily Standup</span>
+<div class="flex items-center gap-2">
+<span class="font-stats-md text-stats-md text-on-surface-variant">15m</span>
+</div>
+</div>
+</label>
+</div>
+<!-- Add Task Input -->
+<div class="p-stack-md mt-auto">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-4 text-on-surface-variant" data-icon="add">add</span>
+<input class="w-full bg-surface-container-high border border-white/10 text-on-surface rounded-lg pl-12 pr-4 py-3 focus:outline-none focus:ring-1 focus:ring-primary-fixed-dim focus:border-primary-fixed-dim transition-all font-body-md placeholder:text-on-surface-variant/50" placeholder="Add new task..." type="text"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Stats & Secondary Actions (Spans 4 cols) -->
+<div class="md:col-span-4 flex flex-col gap-gutter">
+<!-- Mastery / Skills Section -->
+<div class="glass-panel rounded-xl p-stack-md flex flex-col gap-stack-md">
+<div class="flex justify-between items-end border-b border-white/5 pb-2">
+<h3 class="font-headline-lg text-headline-lg-mobile text-on-surface">Subject Mastery</h3>
+<a class="font-label-caps text-label-caps text-primary-fixed-dim hover:text-primary transition-colors" href="#">SEE ALL</a>
+</div>
+<div class="flex flex-col gap-unit">
+<!-- Skill 1 -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed-dim text-sm" data-icon="calculate">calculate</span>
+<span class="font-stats-md text-stats-md text-on-surface">Mathematics</span>
+</div>
+<span class="font-stats-md text-stats-md text-on-surface-variant">Lvl 8</span>
+</div>
+<div class="h-2 w-full flex gap-[2px]">
+<div class="xp-segment filled"></div><div class="xp-segment filled"></div><div class="xp-segment filled"></div><div class="xp-segment filled"></div><div class="xp-segment filled"></div><div class="xp-segment filled"></div><div class="xp-segment filled"></div><div class="xp-segment"></div><div class="xp-segment"></div><div class="xp-segment"></div>
+</div>
+</div>
+<!-- Skill 2 -->
+<div class="flex flex-col gap-1 mt-3">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-fixed-dim text-sm" data-icon="science">science</span>
+<span class="font-stats-md text-stats-md text-on-surface">Physics</span>
+</div>
+<span class="font-stats-md text-stats-md text-on-surface-variant">Lvl 5</span>
+</div>
+<div class="h-2 w-full flex gap-[2px]">
+<div class="xp-segment filled" style="background: linear-gradient(90deg, #d1bcff, #e9ddff); box-shadow: 0 0 10px rgba(209, 188, 255, 0.3);"></div>
+<div class="xp-segment filled" style="background: linear-gradient(90deg, #d1bcff, #e9ddff); box-shadow: 0 0 10px rgba(209, 188, 255, 0.3);"></div>
+<div class="xp-segment filled" style="background: linear-gradient(90deg, #d1bcff, #e9ddff); box-shadow: 0 0 10px rgba(209, 188, 255, 0.3);"></div>
+<div class="xp-segment filled" style="background: linear-gradient(90deg, #d1bcff, #e9ddff); box-shadow: 0 0 10px rgba(209, 188, 255, 0.3);"></div>
+<div class="xp-segment"></div><div class="xp-segment"></div><div class="xp-segment"></div><div class="xp-segment"></div><div class="xp-segment"></div><div class="xp-segment"></div>
+</div>
+</div>
+<!-- Skill 3 -->
+<div class="flex flex-col gap-1 mt-3">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary-fixed-dim text-sm" data-icon="history_edu">history_edu</span>
+<span class="font-stats-md text-stats-md text-on-surface">History</span>
+</div>
+<span class="font-stats-md text-stats-md text-on-surface-variant">Lvl 3</span>
+</div>
+<div class="h-2 w-full flex gap-[2px]">
+<div class="xp-segment filled" style="background: linear-gradient(90deg, #ffb1c3, #ffd9e0); box-shadow: 0 0 10px rgba(255, 177, 195, 0.3);"></div>
+<div class="xp-segment filled" style="background: linear-gradient(90deg, #ffb1c3, #ffd9e0); box-shadow: 0 0 10px rgba(255, 177, 195, 0.3);"></div>
+<div class="xp-segment"></div><div class="xp-segment"></div><div class="xp-segment"></div><div class="xp-segment"></div><div class="xp-segment"></div><div class="xp-segment"></div><div class="xp-segment"></div><div class="xp-segment"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Circular Gauge Placeholder (Focus Time) -->
+<div class="glass-panel rounded-xl p-stack-md flex flex-col items-center justify-center flex-grow relative overflow-hidden">
+<div class="absolute inset-0 opacity-10 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary-fixed-dim via-surface-dim to-surface-dim"></div>
+<div class="relative w-48 h-48 rounded-full border-[8px] border-surface-container-highest flex items-center justify-center z-10">
+<!-- Simulated active track -->
+<svg class="absolute inset-0 w-full h-full -rotate-90" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="none" r="46" stroke="rgba(0, 245, 255, 0.1)" stroke-width="8"></circle>
+<circle class="drop-shadow-[0_0_8px_rgba(0,245,255,0.8)]" cx="50" cy="50" fill="none" r="46" stroke="#00dce5" stroke-dasharray="289" stroke-dashoffset="100" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="text-center">
+<span class="font-display-lg text-headline-lg text-on-surface block">2h 14m</span>
+<span class="font-stats-md text-stats-md text-on-surface-variant uppercase tracking-wider">Deep Work Today</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

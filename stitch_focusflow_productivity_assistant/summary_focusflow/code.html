@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+
+<html class="" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FocusFlow Summary</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Eb+Garamond:wght@400;500;700&amp;family=Manrope:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"surface-dim": "#dcd6cc", "surface-container-high": "#ece6dc", "inverse-primary": "#f0a878", "surface-container-highest": "#e6e0d6", background: "#faf5ee", "on-primary-fixed": "#401a08", "inverse-on-surface": "#faf5ee", "secondary-fixed-dim": "#cec6be", secondary: "#78706a", "inverse-surface": "#3a302a", "surface-container": "#f2ece4", "tertiary-fixed-dim": "#e8a0a0", "tertiary-container": "#d47070", "error-container": "#fce4e0", "on-error-container": "#7a1a10", surface: "#faf5ee", "on-background": "#3a302a", "primary-container": "#e08850", "on-surface-variant": "#605850", "on-tertiary-container": "#3a2020", "surface-container-lowest": "#ffffff", "on-tertiary": "#ffffff", outline: "#9a9088", "surface-tint": "#c2652a", "tertiary-fixed": "#fce0e0", "primary-fixed-dim": "#f0a878", "surface-variant": "#ece6dc", "secondary-container": "#eae2da", "on-secondary-container": "#605850", "on-tertiary-fixed": "#2e1515", "on-secondary-fixed-variant": "#504840", "on-primary-fixed-variant": "#8a4518", "surface-container-low": "#f6f0e8", "primary-fixed": "#fbe8d8", "on-error": "#ffffff", "on-primary": "#ffffff", "secondary-fixed": "#eae2da", "on-tertiary-fixed-variant": "#6e3030", primary: "#c2652a", "on-surface": "#3a302a", "outline-variant": "#d8d0c8", "on-secondary-fixed": "#2a2420", error: "#c0392b", "on-secondary": "#ffffff", "on-primary-container": "#fbe8d8", "surface-bright": "#faf5ee", tertiary: "#8c3c3c"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {"container-padding": "32px", gutter: "24px", "stack-sm": "12px", "stack-lg": "48px", "stack-md": "24px", unit: "8px"}, fontFamily: {"display-lg": ["Geist"], "headline-lg-mobile": ["Geist"], "headline-lg": ["Geist"], "stats-md": ["JetBrains Mono"], "body-md": ["Inter"], "label-caps": ["JetBrains Mono"], headline: ["Eb Garamond"], display: ["Eb Garamond"], body: ["Manrope"], label: ["Manrope"]}, fontSize: {"display-lg": ["48px", {lineHeight: "56px", letterSpacing: "-0.04em", fontWeight: "700"}], "headline-lg-mobile": ["24px", {lineHeight: "32px", fontWeight: "600"}], "headline-lg": ["32px", {lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "600"}], "stats-md": ["14px", {lineHeight: "20px", letterSpacing: "0.05em", fontWeight: "500"}], "body-md": ["16px", {lineHeight: "24px", fontWeight: "400"}], "label-caps": ["12px", {lineHeight: "16px", letterSpacing: "0.1em", fontWeight: "700"}]}}}};</script>
+<style>
+        .glass-panel {
+            background: rgba(26, 29, 35, 0.4);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .stat-card {
+            background-color: #1A1D23;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 100%);
+            pointer-events: none;
+        }
+        
+        .gauge-glow {
+            box-shadow: 0 0 40px rgba(0, 245, 255, 0.2), inset 0 0 20px rgba(0, 245, 255, 0.1);
+        }
+
+        /* SVG Circular Gauge Animation */
+        .circular-chart {
+            display: block;
+            margin: 0 auto;
+            max-width: 80%;
+            max-height: 250px;
+        }
+        
+        .circle-bg {
+            fill: none;
+            stroke: rgba(0, 220, 229, 0.1);
+            stroke-width: 3;
+        }
+        
+        .circle {
+            fill: none;
+            stroke-width: 3;
+            stroke-linecap: round;
+            animation: progress 2s ease-out forwards;
+        }
+        
+        @keyframes progress {
+            0% {
+                stroke-dasharray: 0 100;
+            }
+        }
+      </style>
+</head>
+<body class="bg-surface-dim text-on-surface font-body-md antialiased min-h-screen flex selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar -->
+<nav class="h-screen w-72 left-0 top-0 fixed border-r border-white/5 shadow-2xl bg-surface-container-lowest/90 backdrop-blur-2xl flex flex-col p-stack-md space-y-stack-lg z-40 hidden md:flex">
+<!-- Header -->
+<div class="flex items-center gap-stack-sm mb-stack-md">
+<div class="w-12 h-12 rounded-xl overflow-hidden border border-white/10 shrink-0">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="A futuristic, minimalist portrait avatar in deep charcoal and electric teal, conveying a calm, high-performance aesthetic. Professional lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHI3eNrX4RsNPYqW-3L62BIETUTfYOkJO1Fo-YUUb_TadZ8e9jL08jqjelXqv3QJ7qL6-DGpwU9dFLgg0RWZRY9mM77ZZKXBlo_QkfEtpYkKtzerAN2GpYWlWLA8JtHzjgiCzIpqdFZth2cwytj9GNp92Tsf5vOUZCWWgm4smzYNehaU7YkfPLmv35xHtNSH3zyGYnfq_2oaW2A_MNQPGPGFVJRHjgWtF7uRJSQO1cwIQSWP5F_bTRCA"/>
+</div>
+<div>
+<h2 class="font-display-lg text-headline-lg-mobile font-bold text-primary-fixed-dim tracking-tight">FocusFlow</h2>
+<p class="font-body-md text-stats-md text-on-surface-variant">Level 42 Architect</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<ul class="flex flex-col gap-unit flex-grow font-body-md text-body-md">
+<li>
+<a class="flex items-center gap-stack-md text-on-surface-variant px-stack-md py-stack-sm hover:bg-white/5 hover:text-primary transition-colors rounded-xl group" href="#">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary-fixed-dim transition-colors" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-stack-md text-on-surface-variant px-stack-md py-stack-sm hover:bg-white/5 hover:text-primary transition-colors rounded-xl group" href="#">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary-fixed-dim transition-colors" data-icon="timer">timer</span>
+<span>Focus</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-stack-md bg-primary-container/10 text-primary-fixed-dim rounded-xl px-stack-md py-stack-sm shadow-[0_0_15px_rgba(0,245,255,0.1)] active:translate-x-1 transition-transform cursor-default" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="insights" style="font-variation-settings: 'FILL' 1;">insights</span>
+<span class="font-bold">Summary</span>
+</a>
+</li>
+</ul>
+<!-- CTA -->
+<div class="mt-auto">
+<button class="w-full bg-primary-fixed-dim text-surface-dim font-display-lg font-bold py-3 px-6 rounded-xl hover:bg-primary-fixed transition-all duration-300 shadow-[0_0_20px_rgba(0,220,229,0.2)] hover:shadow-[0_0_30px_rgba(0,220,229,0.4)] flex items-center justify-center gap-2 active:scale-95">
+<span class="material-symbols-outlined">play_arrow</span>
+                Start Focus Session
+            </button>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-1 md:ml-72 p-container-padding max-w-[1600px] mx-auto w-full">
+<!-- TopAppBar (Mobile Only) -->
+<header class="md:hidden flex justify-between items-center mb-stack-lg sticky top-0 bg-surface-dim/90 backdrop-blur-xl z-30 py-4 border-b border-white/5">
+<h1 class="font-display-lg text-headline-lg-mobile font-bold text-primary-fixed-dim">Summary</h1>
+<div class="w-10 h-10 rounded-full overflow-hidden border border-white/10">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="A futuristic, minimalist portrait avatar in deep charcoal and electric teal." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAD5ON_DBDGzp3zHR9ll496Ot-2xTgy7nAYxHZgcfUGfxwwYEh8XGU7JIgzWAjRQI1iI8e8fO7SqIXJLAqu0dtaB3DsQR419nv7JoY4nrG9wloOcZMVGj69uL8MZuFWQdym-87SgUuWzcgmlI7OwjYAuH1XB6IYfhGhz0-Zdn1-urh6Ei4a3Y1ZgMz0X2GuFmOroNkJgnQPm9EhUiH-uz3-tSbtkUn2Gtkq0UFAcLPyOioodMb9Wjrekg"/>
+</div>
+</header>
+<div class="hidden md:flex justify-between items-end mb-stack-lg border-b border-white/5 pb-stack-md">
+<h1 class="font-display-lg text-display-lg text-primary-fixed-dim">Performance Summary</h1>
+<p class="font-stats-md text-on-surface-variant font-label-caps uppercase tracking-widest">Today's Audit</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Bento Column 1: Stats & Insights -->
+<div class="md:col-span-8 flex flex-col gap-gutter">
+<!-- Key Metrics Row -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter">
+<!-- Stat: Study Time -->
+<div class="stat-card rounded-2xl p-stack-md group">
+<div class="flex justify-between items-start mb-4">
+<span class="font-body-md text-stats-md text-on-surface-variant">Focus Time</span>
+<span class="material-symbols-outlined text-primary-fixed-dim opacity-70">schedule</span>
+</div>
+<div class="font-stats-md text-headline-lg text-primary tracking-tight">4h 20m</div>
+<!-- Segmented XP Bar -->
+<div class="mt-6 flex gap-[2px] h-2">
+<div class="flex-1 bg-primary-fixed-dim rounded-l-sm"></div>
+<div class="flex-1 bg-primary-fixed-dim"></div>
+<div class="flex-1 bg-primary-fixed-dim"></div>
+<div class="flex-1 bg-primary-fixed-dim"></div>
+<div class="flex-1 bg-primary-fixed-dim"></div>
+<div class="flex-1 bg-primary-fixed-dim"></div>
+<div class="flex-1 bg-primary-fixed-dim opacity-40"></div>
+<div class="flex-1 bg-surface-container-highest"></div>
+<div class="flex-1 bg-surface-container-highest"></div>
+<div class="flex-1 bg-surface-container-highest rounded-r-sm"></div>
+</div>
+</div>
+<!-- Stat: Tasks -->
+<div class="stat-card rounded-2xl p-stack-md">
+<div class="flex justify-between items-start mb-4">
+<span class="font-body-md text-stats-md text-on-surface-variant">Tasks Completed</span>
+<span class="material-symbols-outlined text-secondary-fixed-dim opacity-70">task_alt</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-stats-md text-headline-lg text-primary tracking-tight">8</span>
+<span class="font-stats-md text-body-md text-on-surface-variant">/ 10</span>
+</div>
+<!-- Mini Sparkline visualization placeholder -->
+<div class="mt-6 h-8 flex items-end gap-1">
+<div class="w-full bg-secondary-fixed-dim h-[30%] rounded-t-sm opacity-50"></div>
+<div class="w-full bg-secondary-fixed-dim h-[50%] rounded-t-sm opacity-60"></div>
+<div class="w-full bg-secondary-fixed-dim h-[40%] rounded-t-sm opacity-70"></div>
+<div class="w-full bg-secondary-fixed-dim h-[80%] rounded-t-sm"></div>
+</div>
+</div>
+<!-- Stat: Distractions -->
+<div class="stat-card rounded-2xl p-stack-md">
+<div class="flex justify-between items-start mb-4">
+<span class="font-body-md text-stats-md text-on-surface-variant">Interruptions</span>
+<span class="material-symbols-outlined text-error opacity-70">notifications_paused</span>
+</div>
+<div class="font-stats-md text-headline-lg text-primary tracking-tight">3</div>
+<p class="font-body-md text-stats-md text-surface-tint mt-2 flex items-center gap-1 text-sm mt-4">
+<span class="material-symbols-outlined text-[16px]">arrow_downward</span>
+                            12% vs Yesterday
+                        </p>
+</div>
+</div>
+<!-- Trend Line Chart Card -->
+<div class="glass-panel rounded-2xl p-stack-md flex-1 min-h-[300px] flex flex-col">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-body-md text-stats-md text-on-surface-variant">7-Day Focus Trend</h3>
+<div class="flex gap-2">
+<button class="px-3 py-1 rounded bg-surface-container-highest text-stats-md text-xs font-label-caps text-on-surface">W</button>
+<button class="px-3 py-1 rounded bg-transparent text-stats-md text-xs font-label-caps text-on-surface-variant border border-white/10 hover:bg-white/5">M</button>
+</div>
+</div>
+<div class="flex-1 w-full relative flex items-end pt-4 pb-2">
+<!-- Abstracted Line Chart using SVG -->
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 100 40">
+<defs>
+<lineargradient id="chartGradient" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="rgba(0, 220, 229, 0.3)"></stop>
+<stop offset="100%" stop-color="rgba(0, 220, 229, 0)"></stop>
+</lineargradient>
+</defs>
+<!-- Grid lines -->
+<line stroke="rgba(255,255,255,0.05)" stroke-width="0.5" x1="0" x2="100" y1="10" y2="10"></line>
+<line stroke="rgba(255,255,255,0.05)" stroke-width="0.5" x1="0" x2="100" y1="20" y2="20"></line>
+<line stroke="rgba(255,255,255,0.05)" stroke-width="0.5" x1="0" x2="100" y1="30" y2="30"></line>
+<!-- Area fill -->
+<path d="M0,35 L15,25 L30,28 L45,15 L60,20 L75,10 L90,12 L100,5 L100,40 L0,40 Z" fill="url(#chartGradient)"></path>
+<!-- Line -->
+<path class="drop-shadow-[0_0_8px_rgba(0,220,229,0.5)]" d="M0,35 L15,25 L30,28 L45,15 L60,20 L75,10 L90,12 L100,5" fill="none" stroke="#00dce5" stroke-linejoin="round" stroke-width="1.5"></path>
+<!-- Data Points -->
+<circle cx="15" cy="25" fill="#111316" r="1.5" stroke="#00dce5" stroke-width="1"></circle>
+<circle cx="45" cy="15" fill="#111316" r="1.5" stroke="#00dce5" stroke-width="1"></circle>
+<circle cx="75" cy="10" fill="#111316" r="1.5" stroke="#00dce5" stroke-width="1"></circle>
+<circle cx="100" cy="5" fill="#00dce5" r="1.5"></circle>
+</svg>
+<!-- X-Axis Labels -->
+<div class="absolute bottom-[-20px] w-full flex justify-between text-on-surface-variant font-stats-md text-[10px] opacity-60">
+<span>Mon</span>
+<span>Tue</span>
+<span>Wed</span>
+<span>Thu</span>
+<span>Fri</span>
+<span>Sat</span>
+<span>Sun</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bento Column 2: Score & Insights -->
+<div class="md:col-span-4 flex flex-col gap-gutter">
+<!-- Focus Score Gauge -->
+<div class="glass-panel rounded-3xl p-stack-lg flex flex-col items-center justify-center relative overflow-hidden h-full min-h-[400px]">
+<!-- Ambient Glow Background -->
+<div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,220,229,0.15)_0%,transparent_70%)] pointer-events-none"></div>
+<h3 class="font-body-md text-stats-md text-on-surface-variant mb-8 font-label-caps tracking-widest uppercase z-10">Daily Focus Score</h3>
+<div class="relative z-10 w-full flex justify-center items-center gauge-glow rounded-full aspect-square max-w-[240px] bg-surface-container/50 border border-white/5 backdrop-blur-md">
+<svg class="circular-chart w-[90%] h-[90%] drop-shadow-[0_0_15px_rgba(0,220,229,0.4)]" viewbox="0 0 36 36">
+<defs>
+<lineargradient id="gradientScore" x1="0%" x2="100%" y1="100%" y2="0%">
+<stop offset="0%" stop-color="#ffb4ab"></stop> <!-- Error (Red-ish) -->
+<stop offset="50%" stop-color="#d1bcff"></stop> <!-- Secondary -->
+<stop offset="100%" stop-color="#00dce5"></stop> <!-- Primary (Teal) -->
+</lineargradient>
+</defs>
+<path class="circle-bg" d="M18 2.0845
+                                a 15.9155 15.9155 0 0 1 0 31.831
+                                a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+<!-- 85% Dasharray calculation: 85, 100 -->
+<path class="circle" d="M18 2.0845
+                                a 15.9155 15.9155 0 0 1 0 31.831
+                                a 15.9155 15.9155 0 0 1 0 -31.831" stroke="url(#gradientScore)" stroke-dasharray="85, 100"></path>
+</svg>
+<!-- Center Text -->
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-stats-md text-[56px] font-bold text-primary leading-none tracking-tighter drop-shadow-lg">85</span>
+<span class="font-stats-md text-xs text-primary-fixed-dim uppercase tracking-widest mt-1">Excellent</span>
+</div>
+</div>
+</div>
+<!-- Insight Card -->
+<div class="stat-card rounded-2xl p-stack-md border-l-4 border-l-secondary-fixed-dim">
+<div class="flex items-center gap-3 mb-3">
+<span class="material-symbols-outlined text-secondary-fixed-dim" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+<h4 class="font-body-md text-stats-md text-on-surface">Insight of the Day</h4>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                        "Taking a 5-minute walk increases cognitive performance by 15%. Great job today!"
+                    </p>
+</div>
+</div>
+</div>
+</main>
+</body></html>
